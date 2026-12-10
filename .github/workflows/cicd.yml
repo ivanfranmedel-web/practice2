@@ -1,0 +1,14 @@
+name: HTML CI/CD
+on:
+  push:
+    paths: ['**.html']
+jobs:
+  ci-test:
+  runs-on: ubuntu-latest
+  steps:
+    - uses: actions/checkout@v4
+    - uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+  cd-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/deploy-pages@v4
